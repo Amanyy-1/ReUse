@@ -1,0 +1,218 @@
+* {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f7f8fa;
+        color: #202938;
+    }
+
+    .navbar {
+        margin: 15px 25px;
+        padding: 10px 15px;
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+    }
+
+    .navmove {
+        text-decoration: none;
+        color: black;
+        padding: 10px 20px;
+        border-radius: 25px;
+        transition: 0.3s;
+    }
+
+    .navmove:hover {
+        background: rgb(141, 225, 244);
+        color: rgb(6, 133, 244);
+    }
+
+    .logo {
+        color: rgb(77, 123, 250);
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .search {
+        width: 35%;
+    }
+
+    .navbar a {
+        text-decoration: none;
+        color: black;
+        font-weight: bold;
+    }
+
+    .nav-btn {
+        background: #2563eb;
+        color: white !important;
+        padding: 10px 15px;
+        border-radius: 7px;
+    }
+
+    .container {
+        max-width: 1400px;
+        width: 95%;
+        margin: 25px auto;
+    }
+
+    h2 {
+        margin-bottom: 8px;
+    }
+
+    .subtitle {
+        color: #777;
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .listform {
+        background: white;
+        padding: 30px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        width: 100%;
+    }
+
+    label {
+        display: block;
+        font-size: 14px;
+        font-weight: bold;
+        margin-bottom: 7px;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        padding: 11px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        margin-bottom: 13px;
+        font-size: 14px;
+        background: white;
+    }
+
+    textarea {
+        height: 80px;
+        resize: vertical;
+    }
+
+    .type-buttons {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    .type-option {
+        flex: 1;
+        margin: 0;
+        cursor: pointer;
+    }
+
+    .type-option input {
+        display: none;
+    }
+
+    .type-option span {
+        display: block;
+        text-align: center;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+    }
+
+    .type-option input:checked+span {
+        background: #2563eb;
+        color: white;
+        border-color: #2563eb;
+    }
+
+    .row {
+        display: flex;
+        gap: 12px;
+    }
+
+    .row div {
+        flex: 1;
+    }
+
+    .swap-box {
+        background: #f3e8ff;
+        border: 1px solid #dfc4f4;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+    }
+
+    .swap-box small {
+        display: block;
+        color: #7b3f98;
+        margin-bottom: 8px;
+        font-weight: bold;
+    }
+
+    .swap-box input {
+        margin-bottom: 0;
+    }
+
+    .photos {
+        display: flex;
+        gap: 10px;
+        margin: 10px 0 20px;
+    }
+
+    .photo-add,
+    .photo-box {
+        flex: 1;
+        height: 55px;
+        border-radius: 6px;
+    }
+
+    .photo-add {
+        background: white;
+        border: 1px dashed #ccc;
+        color: #2563eb;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .photo-box {
+        background: #e5eaf2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #64748b;
+    }
+
+    .buttons {
+        display: flex;
+        gap: 10px;
+    }
+
+    .publish {
+        background: #2563eb;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .cancel {
+        padding: 12px 20px;
+        text-decoration: none;
+        color: #333;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+    }
