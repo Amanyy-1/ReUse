@@ -1,0 +1,42 @@
+:root {
+    /* الألوان الأساسية (Royal Blue) */
+    --primary-color: #2563EB;
+    --primary-hover: #1D4ED8;
+    --primary-light: #EFF6FF;
+
+    /* اللون الثانوي (للتأكيد والبحث) */
+    --accent-color: #F59E0B;
+    --accent-hover: #D97706;
+
+    /* ألوان الخلفيات والأسطح */
+    --bg-main: #F8FAFC;
+    --bg-card: #FFFFFF;
+    --bg-input: #F1F5F9;
+
+    /* ألوان النصوص */
+    --text-main: #0F172A;
+    --text-muted: #64748B;
+    --text-white: #FFFFFF;
+
+    /* ألوان شارات أنواع الإعلان (Badges) */
+    --badge-sell-bg: #DBEAFE;
+    --badge-sell-text: #1E40AF;
+    --badge-donate-bg: #FEF3C7;
+    --badge-donate-text: #92400E;
+    --badge-swap-bg: #EDE9FE;
+    --badge-swap-text: #5B21B6;
+
+    /* الحدود والظلال */
+    --border-color: #E2E8F0;
+    --border-radius-sm: 6px;
+    --border-radius-md: 10px;
+    --border-radius-lg: 16px;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+    /* الخطوط والمسافات */
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --container-width: 1200px;
+    --transition: all 0.2s ease-in-out;
+}
+
