@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ReUse - Product Details</title>
+
+    <link rel="stylesheet" href="../assets/css/product-details.css">
+</head>
+
+</head>
+
+<body>
+
+    <div class="page-container">
+
+        <!-- Navbar -->
+        <header class="navbar">
+
+            <a href="index.php" class="logo">ReUse</a>
+
+            <input type="search" id="searchInput" placeholder="Search for items..." class="search-input">
+
+            <nav class="nav-links" id="navLinks">
+
+                <a href="../index.html">Home</a>
+                <a href="#">Donate</a>
+                <a href="#">Swap</a>
+
+                <a href="./add-product.html" class="add-btn">
+                    + Add listing
+                </a>
+
+            </nav>
+
+            <button class="menu-btn" id="menuBtn">
+                ☰
+            </button>
+
+        </header>
+
+
+        <main>
+
+            <!-- Breadcrumb -->
+            <div class="breadcrumb">
+
+                <a href="../index.html">Home</a>
+
+                <span>/</span>
+
+                <a href="#">Furniture</a>
+
+                <span>/</span>
+
+                <strong>Oak study desk</strong>
+
+            </div>
+
+
+            <!-- Product Details -->
+            <section class="product-layout">
+
+                <!-- Left Side: Product Gallery -->
+                <div class="gallery">
+
+                    <div class="main-image">
+
+                        <img src="assets/images/chair.jpg" id="mainImage" alt="Main Product Image">
+
+                    </div>
+
+
+                    <!-- Thumbnails -->
+                    <div class="thumbnails">
+
+                        <button class="thumbnail active" data-image="assets/images/chair.jpg">
+
+                            <img src="assets/images/chair.jpg" alt="Thumb 1">
+
+                        </button>
+
+                        <button class="thumbnail" data-image="assets/images/books.jpg">
+
+                            <img src="assets/images/books.jpg" alt="Thumb 2">
+
+                        </button>
+
+                        <button class="thumbnail" data-image="assets/images/camera.jpg">
+
+                            <img src="assets/images/camera.jpg" alt="Thumb 3">
+
+                        </button>
+
+                        <button class="thumbnail" data-image="assets/images/guitar.jpg">
+
+                            <img src="assets/images/guitar.jpg" alt="Thumb 4">
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Right Side: Product Information -->
+                <div class="product-info">
+
+                    <div class="product-meta">
+
+                        <span class="tag sell">
+                            Sell
+                        </span>
+
+                        <span class="condition">
+                            Good condition
+                        </span>
+
+                    </div>
+
+
+                    <h1>Oak study desk</h1>
+
+
+                    <h2 class="price">
+                        EGP 1,800
+                    </h2>
+
+
+                    <p class="location">
+                        Alexandria • Posted 2 days ago
+                    </p>
+
+
+                    <p class="description">
+
+                        Solid oak desk with two drawers,
+                        120 × 60 cm. Small scratches on
+                        the top, otherwise sturdy.
+                        Pickup only.
+
+                    </p>
+
+
+                    <!-- Seller Contact -->
+                    <div class="seller-card">
+
+                        <div class="seller-info">
+
+                            <h3>Seller Contact</h3>
+
+                            <h4>Mona Ahmed</h4>
+
+                            <p>
+                                Alexandria • Phone:
+                                <strong>01012345678</strong>
+                            </p>
+
+                        </div>
+
+
+                        <a href="tel:01012345678" class="call-btn">
+                            Call Seller
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Similar Items -->
+            <section class="similar-section">
+                <h2>Similar items</h2>
+
+                <div class="similar-grid" id="similarGrid">
+
+
+                    <!-- Product 1 -->
+                    <div class="item-card" data-search="wooden chair furniture">
+
+                        <div class="item-image">
+
+                            <img src="assets/images/chair.jpg" alt="Wooden Chair">
+
+                        </div>
+
+                        <span class="tag sell">Sell</span>
+
+                        <h3>Wooden Chair</h3>
+
+                        <p>Good • Alexandria</p>
+
+                        <strong class="item-price">
+                            EGP 800
+                        </strong>
+
+                    </div>
+
+
+                    <!-- Product 2 -->
+                    <div class="item-card" data-search="kids bike bicycle">
+
+                        <div class="item-image">
+
+                            <img src="assets/images/bike.jpg" alt="Kids Bike">
+
+                        </div>
+
+                        <span class="tag donate">Donate</span>
+
+                        <h3>Kids bike, 16 inch</h3>
+
+                        <p>Like new • Cairo</p>
+
+                        <strong class="item-price free">
+                            Free
+                        </strong>
+
+                    </div>
+
+
+                    <!-- Product 3 -->
+                    <div class="item-card" data-search="canon camera electronics">
+
+                        <div class="item-image">
+
+                            <img src="assets/images/camera.jpg" alt="Canon Camera">
+
+                        </div>
+
+                        <span class="tag swap">Swap</span>
+
+                        <h3>Canon DSLR kit</h3>
+
+                        <p>Good • Giza</p>
+
+                        <strong class="item-price swap-price">
+                            ~ EGP 9,000
+                        </strong>
+
+                    </div>
+
+
+                    <!-- Product 4 -->
+                    <div class="item-card" data-search="wool winter coat clothes">
+
+                        <div class="item-image">
+
+                            <img src="assets/images/coat.jpg" alt="Winter Coat">
+
+                        </div>
+
+                        <span class="tag sell">Sell</span>
+
+                        <h3>Wool winter coat</h3>
+
+                        <p>Like new • Alexandria</p>
+
+                        <strong class="item-price">
+                            EGP 450
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+                <p id="noResults" hidden>
+                    No similar items found.
+                </p>
+
+            </section>
+
+        </main>
+
+
+        <!-- Footer -->
+        <footer class="footer">
+
+            <span>
+                ReUse • Home • Product Details
+            </span>
+
+            <span>
+                ReUse MVP © 2026
+            </span>
+
+        </footer>
+
+    </div>
+
+
+    <!-- <script src="assets/js/product-details.js"></script> -->
+
+</body>
+
+</html>
