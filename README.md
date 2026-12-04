@@ -18,7 +18,7 @@
 1. ثبّت **XAMPP** وشغّل **Apache** و **MySQL**.
 2. اعمل clone للمشروع جوه `C:\xampp\htdocs`:
 
-git clone https://github.com/Amanyy-1/reuse-project.git
+git clone https://github.com/Amanyy-1/ReUse.git
 
 3. افتح `http://localhost/phpmyadmin` ← تبويب **Import** ← اختار `ReUse-Project/database.sql` ← **Import**.
 4. تأكد من إعدادات الاتصال في `ReUse-Project/config/db.php` (الافتراضي: `root` وباسورد فاضي).
