@@ -13,10 +13,10 @@ $categories = $pdo->query('SELECT id, name FROM categories ORDER BY id')->fetchA
 
 // حالات المنتج المسموحة (لازم تطابق الـ ENUM في الداتابيز)
 $conditions = [
-    'like_new'     => 'شبه جديد',
-    'good'         => 'حالة جيدة',
-    'fair'         => 'مقبول',
-    'needs_repair' => 'محتاج صيانة',
+    'like_new'     => 'Like New',
+    'good'         => 'Good',
+    'fair'         => 'Fair',
+    'needs_repair' => 'Needs Repair',
 ];
 
 $errors = [];
@@ -35,23 +35,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // التحقق من البيانات
     if ($title === '') {
-        $errors[] = 'عنوان المنتج مطلوب';
+        $errors[] = 'Product title is required';
     }
     if (!is_numeric($price) || $price < 0) {
-        $errors[] = 'السعر لازم يكون رقم صحيح';
+        $errors[] = 'Price must be a valid number';
     }
     if (!in_array($category_id, array_column($categories, 'id'))) {
-        $errors[] = 'اختار تصنيف صحيح';
+        $errors[] = 'Please choose a valid category';
     }
     if (!array_key_exists($condition, $conditions)) {
-        $errors[] = 'اختار حالة المنتج';
+        $errors[] = 'Please choose the product condition';
     }
 
     // رفع الصورة (اختيارية)
     $imageName = null;
     if (isset($_FILES['image']) && $_FILES['image']['error'] !== UPLOAD_ERR_NO_FILE) {
         if ($_FILES['image']['error'] !== UPLOAD_ERR_OK) {
-            $errors[] = 'حصلت مشكلة في رفع الصورة';
+            $errors[] = 'There was a problem uploading the image';
         } else {
             $allowed = [
                 'image/jpeg' => 'jpg',
@@ -62,9 +62,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $mime = mime_content_type($_FILES['image']['tmp_name']);
 
             if (!isset($allowed[$mime])) {
-                $errors[] = 'الصورة لازم تكون jpg أو png أو webp';
+                $errors[] = 'Image must be jpg, png, or webp';
             } elseif ($_FILES['image']['size'] > 2 * 1024 * 1024) {
-                $errors[] = 'حجم الصورة لازم يكون أقل من 2 ميجا';
+                $errors[] = 'Image size must be less than 2 MB';
             } else {
                 // اسم عشوائي جديد عشان ما يتكررش ومايبقاش فيه حاجة خطرة
                 $imageName = bin2hex(random_bytes(16)) . '.' . $allowed[$mime];

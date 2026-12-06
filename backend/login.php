@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = $_POST['password'] ?? '';
 
     if ($email === '' || $password === '') {
-        $errors[] = 'اكتب الإيميل والباسورد';
+        $errors[] = 'Please enter your email and password';
     } else {
         // دوّر على المستخدم بالإيميل
         $stmt = $pdo->prepare('SELECT id, name, password FROM users WHERE email = ?');
@@ -32,24 +32,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             header('Location: index.php');
             exit;
         } else {
-            $errors[] = 'الإيميل أو الباسورد غير صحيح';
+            $errors[] = 'Incorrect email or password';
         }
     }
 }
 ?>
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 
 <head>
     <meta charset="UTF-8">
-    <title>تسجيل الدخول</title>
+    <title>Log In</title>
 </head>
 
 <body>
-    <h1>تسجيل الدخول</h1>
+    <h1>Log In</h1>
 
     <?php if (isset($_GET['registered'])): ?>
-        <p style="color:green;">تم إنشاء الحساب بنجاح، سجّل دخول دلوقتي</p>
+        <p style="color:green;">Account created successfully, please log in</p>
     <?php endif; ?>
 
     <?php foreach ($errors as $error): ?>
@@ -57,13 +57,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php endforeach; ?>
 
     <form method="POST">
-        <input type="email" name="email" placeholder="الإيميل"
+        <input type="email" name="email" placeholder="Email"
             value="<?= htmlspecialchars($email) ?>"><br>
-        <input type="password" name="password" placeholder="الباسورد"><br>
-        <button type="submit">دخول</button>
+        <input type="password" name="password" placeholder="Password"><br>
+        <button type="submit">Log In</button>
     </form>
 
-    <p>معندكش حساب؟ <a href="signup.php">سجّل دلوقتي</a></p>
+    <p>Don't have an account? <a href="signup.php">Sign up now</a></p>
 </body>
 
 </html>
