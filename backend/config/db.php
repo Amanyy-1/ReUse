@@ -15,5 +15,5 @@ try {
         ]
     );
 } catch (PDOException $e) {
-    die('فشل الاتصال بقاعدة البيانات: ' . $e->getMessage());
+    die('Database connection failed: ' . $e->getMessage());
 }

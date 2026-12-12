@@ -2,12 +2,12 @@
 session_start();
 require './config/db.php';
 
-// ترجمة حالة المنتج للعربي
+// ترجمة حالة المنتج (القيم اللي بتظهر للمستخدم)
 $conditions = [
-    'like_new'     => 'شبه جديد',
-    'good'         => 'حالة جيدة',
-    'fair'         => 'مقبول',
-    'needs_repair' => 'محتاج صيانة',
+    'like_new'     => 'Like New',
+    'good'         => 'Good',
+    'fair'         => 'Fair',
+    'needs_repair' => 'Needs Repair',
 ];
 
 // قراءة الـ id من الرابط والتأكد إنه رقم صحيح
@@ -15,7 +15,7 @@ $id = (int)($_GET['id'] ?? 0);
 
 if ($id <= 0) {
     http_response_code(404);
-    die('المنتج غير موجود');
+    die('Product not found');
 }
 
 // جلب المنتج مع التصنيف وبيانات البائع
@@ -31,13 +31,13 @@ $product = $stmt->fetch();
 
 if (!$product) {
     http_response_code(404);
-    die('المنتج غير موجود');
+    die('Product not found');
 }
 
 $isOwner = isset($_SESSION['user_id']) && $_SESSION['user_id'] == $product['user_id'];
 ?>
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 
 <head>
     <meta charset="UTF-8">
@@ -45,7 +45,7 @@ $isOwner = isset($_SESSION['user_id']) && $_SESSION['user_id'] == $product['user
 </head>
 
 <body>
-    <p><a href="index.php">← رجوع للرئيسية</a></p>
+    <p><a href="index.php">← Back to Home</a></p>
 
     <?php if ($product['image']): ?>
         <img src="uploads/<?= htmlspecialchars($product['image']) ?>"
@@ -55,32 +55,32 @@ $isOwner = isset($_SESSION['user_id']) && $_SESSION['user_id'] == $product['user
     <h1><?= htmlspecialchars($product['title']) ?></h1>
 
     <?php if ($product['status'] === 'sold'): ?>
-        <p style="color:red;"><strong>تم البيع</strong></p>
+        <p style="color:red;"><strong>Sold</strong></p>
     <?php endif; ?>
 
-    <p>السعر: <?= number_format($product['price'], 2) ?> جنيه</p>
-    <p>التصنيف: <?= htmlspecialchars($product['category_name']) ?></p>
-    <p>الحالة: <?= $conditions[$product['product_condition']] ?></p>
-    <p>تاريخ الإضافة: <?= date('Y-m-d', strtotime($product['created_at'])) ?></p>
+    <p>Price: <?= number_format($product['price'], 2) ?> EGP</p>
+    <p>Category: <?= htmlspecialchars($product['category_name']) ?></p>
+    <p>Condition: <?= $conditions[$product['product_condition']] ?></p>
+    <p>Date Added: <?= date('Y-m-d', strtotime($product['created_at'])) ?></p>
 
-    <h3>الوصف</h3>
+    <h3>Description</h3>
     <p><?= nl2br(htmlspecialchars($product['description'] ?? '')) ?></p>
 
     <hr>
 
-    <h3>بيانات البائع</h3>
-    <p>الاسم: <?= htmlspecialchars($product['seller_name']) ?></p>
+    <h3>Seller Information</h3>
+    <p>Name: <?= htmlspecialchars($product['seller_name']) ?></p>
 
     <?php if ($isOwner): ?>
-        <p>ده منتجك.</p>
+        <p>This is your product.</p>
     <?php elseif (isset($_SESSION['user_id'])): ?>
         <?php if ($product['seller_phone']): ?>
-            <p>التليفون: <?= htmlspecialchars($product['seller_phone']) ?></p>
+            <p>Phone: <?= htmlspecialchars($product['seller_phone']) ?></p>
         <?php else: ?>
-            <p>البائع لم يضف رقم تليفون.</p>
+            <p>The seller has not added a phone number.</p>
         <?php endif; ?>
     <?php else: ?>
-        <p><a href="login.php">سجّل دخول</a> عشان تشوف وسيلة التواصل مع البائع.</p>
+        <p><a href="login.php">Log in</a> to see the seller's contact information.</p>
     <?php endif; ?>
 </body>
 

@@ -16,16 +16,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // التحقق من البيانات
     if ($name === '') {
-        $errors[] = 'الاسم مطلوب';
+        $errors[] = 'Name is required';
     }
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $errors[] = 'الإيميل غير صحيح';
+        $errors[] = 'Invalid email address';
     }
     if (strlen($password) < 6) {
-        $errors[] = 'الباسورد لازم يكون 6 حروف على الأقل';
+        $errors[] = 'Password must be at least 6 characters';
     }
     if ($password !== $confirm) {
-        $errors[] = 'الباسوردين غير متطابقين';
+        $errors[] = 'Passwords do not match';
     }
 
     // التأكد إن الإيميل مش مسجّل قبل كده
@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt = $pdo->prepare('SELECT id FROM users WHERE email = ?');
         $stmt->execute([$email]);
         if ($stmt->fetch()) {
-            $errors[] = 'الإيميل ده مسجّل قبل كده';
+            $errors[] = 'This email is already registered';
         }
     }
 
@@ -51,33 +51,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 
 <head>
     <meta charset="UTF-8">
-    <title>إنشاء حساب</title>
+    <title>Sign Up</title>
 </head>
 
 <body>
-    <h1>إنشاء حساب جديد</h1>
+    <h1>Create a New Account</h1>
 
     <?php foreach ($errors as $error): ?>
         <p style="color:red;"><?= htmlspecialchars($error) ?></p>
     <?php endforeach; ?>
 
     <form method="POST">
-        <input type="text" name="name" placeholder="الاسم"
+        <input type="text" name="name" placeholder="Name"
             value="<?= htmlspecialchars($name) ?>"><br>
-        <input type="email" name="email" placeholder="الإيميل"
+        <input type="email" name="email" placeholder="Email"
             value="<?= htmlspecialchars($email) ?>"><br>
-        <input type="text" name="phone" placeholder="رقم التليفون"
+        <input type="text" name="phone" placeholder="Phone number"
             value="<?= htmlspecialchars($phone) ?>"><br>
-        <input type="password" name="password" placeholder="الباسورد"><br>
-        <input type="password" name="confirm_password" placeholder="تأكيد الباسورد"><br>
-        <button type="submit">تسجيل</button>
+        <input type="password" name="password" placeholder="Password"><br>
+        <input type="password" name="confirm_password" placeholder="Confirm password"><br>
+        <button type="submit">Sign Up</button>
     </form>
 
-    <p>عندك حساب؟ <a href="login.php">سجّل دخول</a></p>
+    <p>Already have an account? <a href="login.php">Log in</a></p>
 </body>
 
 </html>
