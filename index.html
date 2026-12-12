@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReUse — Home</title>
+    <link rel="stylesheet" href="./assets/css/global.css">
+    <link rel="stylesheet" href="./assets/css/home.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="./index.html" class="logo">ReUse</a>
+
+            <form action="./index.html" method="GET" class="header-search" id="headerSearchForm">
+                <input type="text" name="q" id="headerSearchInput" placeholder="Search for items...">
+            </form>
+
+            <nav class="header-nav">
+                <a href="./pages/donate-item.html">Donate</a>
+                <a href="./pages/swap-item.html">Swap</a>
+                <a href="./pages/login.html">Login</a>
+                <a href="./sign-up.html" class="btn btn-primary">Sign Up</a>
+            </nav>
+        </div>
+    </header>
+
+    
+    <main class="home-page">
+        <div class="container">
+            <section class="hero-banner">
+                <h1>Give things a second life</h1>
+                <p>Buy, donate or swap used items with people in your city.</p>
+                <form action="./index.html" method="GET" class="hero-search" id="heroSearchForm">
+                    <input type="text" name="q" id="heroSearchInput" placeholder="What are you looking for?">
+                    <button type="submit" class="btn btn-amber">Search</button>
+                </form>
+            </section>
+
+            <section class="categories-section">
+                <div class="section-header">
+                    <h2>Categories</h2>
+                </div>
+                <div class="categories-list">
+                    <button type="button" class="cat-pill active" data-category="all">All</button>
+                    <button type="button" class="cat-pill" data-category="furniture">Furniture</button>
+                    <button type="button" class="cat-pill" data-category="electronics">Electronics</button>
+                    <button type="button" class="cat-pill" data-category="clothing">Clothing</button>
+                    <button type="button" class="cat-pill" data-category="books">Books</button>
+                    <button type="button" class="cat-pill" data-category="kids">Kids</button>
+                    <button type="button" class="cat-pill" data-category="sports">Sports</button>
+                    <button type="button" class="cat-pill" data-category="home">Home</button>
+                    <button type="button" class="cat-pill" data-category="other">Other</button>
+                </div>
+            </section>
+
+            <section class="modes-section">
+                <div class="modes-grid">
+                    <a href="./pages/add-product.html" class="mode-card mode-sell">
+                        <h3>Sell</h3>
+                        <p>Set your price and reach buyers nearby.</p>
+                    </a>
+                    <a href="./pages/donate-item.html" class="mode-card mode-donate">
+                        <h3>Donate</h3>
+                        <p>Give items away to people who need them.</p>
+                    </a>
+                    <a href="./pages/swap-item.html" class="mode-card mode-swap">
+                        <h3>Swap</h3>
+                        <p>Trade your item for one of similar value.</p>
+                    </a>
+                </div>
+            </section>
+
+            <section class="listings-section">
+                <div class="section-header">
+                    <h2>Latest listings</h2>
+                    <a href="./index.html?all=1" class="view-all-link">View all</a>
+                </div>
+
+                <div class="products-grid" id="productsGrid"></div>
+
+
+                <p class="no-results-msg" id="noResultsMsg" style="display: none;">
+                    No matching items found.
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>ReUse &copy; 2026</span>
+            <div class="footer-links">
+                <a href="./index.html">Home</a>
+                <a href="./pages/donate-item.html">Donate</a>
+                <a href="./pages/swap-item.html">Swap</a>
+                <a href="./pages/add-product.html">Add Listing</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./assets/js/products.js"></script>
+    <script src="./assets/js/cards.js"></script>
+    <script src="./assets/js/home.js"></script>
+</body>
+</html>
