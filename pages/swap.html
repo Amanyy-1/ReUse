@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReUse — Swap</title>
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/swap.css">
+</head>
+<body data-root="../">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="../index.html" class="logo">ReUse</a>
+
+            <form action="../index.html" method="GET" class="header-search" id="headerSearchForm">
+                <input type="text" name="q" id="headerSearchInput" placeholder="Search items to swap...">
+            </form>
+
+            <nav class="header-nav">
+                <a href="./donate.html">Donate</a>
+                <a href="./swap.html" class="active-swap">Swap</a>
+                <a href="./add-product.html" class="btn btn-primary">+ Add listing</a>
+                <a href="./login.html">Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="swap-page">
+        <div class="container">
+            <section class="swap-banner">
+                <h1>Trade what you have for what you need</h1>
+                <p>Swap items of similar value directly with people near you — no cash needed.</p>
+                <a href="./add-product.html?type=swap" class="btn btn-swap">+ Post a Swap Item</a>
+            </section>
+
+            <div class="categories-list">
+                <button type="button" class="cat-pill active" data-category="all">All Swap Items</button>
+                <button type="button" class="cat-pill" data-category="electronics">Electronics</button>
+                <button type="button" class="cat-pill" data-category="furniture">Furniture</button>
+                <button type="button" class="cat-pill" data-category="sports">Sports</button>
+                <button type="button" class="cat-pill" data-category="books">Books</button>
+                <button type="button" class="cat-pill" data-category="home">Home</button>
+            </div>
+
+            <div class="products-grid" id="swapGrid"></div>
+            <p class="no-results-msg" id="noResultsMsg">No matching items found.</p>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>ReUse &copy; 2026</span>
+            <div class="footer-links">
+                <a href="../index.html">Home</a>
+                <a href="./donate.html">Donate</a>
+                <a href="./swap.html">Swap</a>
+                <a href="./add-product.html">Add Listing</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/products.js"></script>
+    <script src="../assets/js/cards.js"></script>
+    <script src="../assets/js/swap.js"></script>
+</body>
+</html>

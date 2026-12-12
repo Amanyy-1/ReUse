@@ -14,32 +14,23 @@
 <body>
 
     <div class="page-container">
+         <header class="site-header">
+    <div class="container header-inner">
+        <a href="../index.html" class="logo">ReUse</a>
 
-        <!-- Navbar -->
-        <header class="navbar">
+        <form action="../index.html" method="GET" class="header-search" id="headerSearchForm">
+            <input type="text" name="q" id="headerSearchInput" placeholder="Search for items...">
+        </form>
 
-            <a href="index.php" class="logo">ReUse</a>
-
-            <input type="search" id="searchInput" placeholder="Search for items..." class="search-input">
-
-            <nav class="nav-links" id="navLinks">
-
-                <a href="../index.html">Home</a>
-                <a href="#">Donate</a>
-                <a href="#">Swap</a>
-
-                <a href="./add-product.html" class="add-btn">
-                    + Add listing
-                </a>
-
-            </nav>
-
-            <button class="menu-btn" id="menuBtn">
-                ☰
-            </button>
-
-        </header>
-
+        <nav class="header-nav">
+            <a href="../index.html">Donate</a>
+            <a href="../index.html">Swap</a>
+            <a href="./add-product.html" class="btn btn-primary">+ Add listing</a>
+            <a href="./login.html">Login</a>
+            <a href="./sign-up.html">Sign Up</a>
+        </nav>
+    </div>
+</header>
 
         <main>
 
@@ -277,24 +268,7 @@
 
         </main>
 
-
-        <!-- Footer -->
-        <footer class="footer">
-
-            <span>
-                ReUse • Home • Product Details
-            </span>
-
-            <span>
-                ReUse MVP © 2026
-            </span>
-
-        </footer>
-
-    
-
     </div>
-
 
     <script src="../assets/js/product-details.js"></script>
 
