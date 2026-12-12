@@ -1,4 +1,4 @@
-// دوال مشتركة: مسار الصور، السعر، وشكل الكارت
+
 const ROOT = document.body.dataset.root || "./";
 const TYPE_LABELS = { sell: "Sell", donate: "Donate", swap: "Swap" };
 
@@ -16,7 +16,7 @@ function priceText(p) {
     return p.type === "swap" ? "~ " + value : value;
 }
 
-// لو الصورة مش موجودة بتتشال ويظهر المربع الرمادي
+
 function makeImage(src, alt) {
     const img = document.createElement("img");
     img.src = imageUrl(src);

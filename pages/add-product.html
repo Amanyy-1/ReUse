@@ -3,14 +3,15 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>ReUse</title>
+    <title>ReUse - Add Product</title>
     <link rel="stylesheet" href="../assets/css/add-product.css">
+    <link rel="stylesheet" href="../assets/css/global.css">
     
 </head>
 
 <body>
 
-    <nav class="navbar">
+    <!-- <nav class="navbar">
         <div class="logo">ReUse</div>
 
         <input type="text" placeholder="Search for items..." class="search">
@@ -18,9 +19,28 @@
         <a href="#" class="navmove">Donate</a>
         <a href="#" class="navmove">Swap</a>
         <a href="./add-product.html" class="nav-btn">+ Add listing</a>
-    </nav>
+    </nav> -->
 
-    <div class="container">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="../index.html" class="logo">ReUse</a>
+
+            <form action="./add-product.html" method="GET" class="header-search" id="headerSearchForm">
+                <input type="text" name="q" id="headerSearchInput" placeholder="Search for items...">
+            </form>
+
+            <nav class="header-nav">
+                <a href="../pages/donate.html">Donate</a>
+                <a href="../pages/swap.html">Swap</a>
+                <a href="../pages/add-product.html" class="nav-btn">+ Add listing</a>
+                <!-- <a href="../pages/login.html">Login</a>
+                <a href="../pages/sign-up.html" class="btn btn-primary">Sign Up</a> -->
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
 
         <h2>Add a new listing</h2>
 
@@ -127,6 +147,20 @@
 
         </form>
     </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>ReUse &copy; 2026</span>
+            <div class="footer-links">
+                <a href="../index.html">Home</a>
+                <a href="../pages/donate.html">Donate</a>
+                <a href="../pages/swap.html">Swap</a>
+                <a href="../pages/add-product.html">Add Listing</a>
+            </div>
+        </div>
+    </footer>
+
     <script src="../assets/js/add-product.js"></script>
 </body>
 </html>

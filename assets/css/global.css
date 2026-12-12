@@ -157,6 +157,7 @@ a {
 
 /* Shared Product Grid & Card */
 .products-grid {
+    padding: 7% 20px;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
@@ -225,6 +226,10 @@ a {
 
 /* Footer */
 .site-footer {
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
     background-color: var(--text-main);
     color: var(--text-white);
     padding: 22px 0;
