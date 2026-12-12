@@ -1,80 +1,37 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const categoryButtons = document.querySelectorAll('.cat-pill');
-    const productCards = document.querySelectorAll('.product-card');
+    const grid = document.getElementById('productsGrid');
+    const buttons = document.querySelectorAll('.cat-pill');
     const noResultsMsg = document.getElementById('noResultsMsg');
-
-    const heroForm = document.getElementById('heroSearchForm');
     const heroInput = document.getElementById('heroSearchInput');
-    const headerForm = document.getElementById('headerSearchForm');
     const headerInput = document.getElementById('headerSearchInput');
+    const params = new URLSearchParams(location.search);
 
     let activeCategory = 'all';
+    let showAll = params.has('all');
 
-    function getSearchQuery() {
-        const headerVal = headerInput ? headerInput.value.trim() : '';
-        const heroVal = heroInput ? heroInput.value.trim() : '';
-        return (headerVal || heroVal).toLowerCase();
+    // عشان البحث يفضل شغال بعد الضغط على Enter أو Search
+    heroInput.value = headerInput.value = params.get('q') || '';
+
+    function render() {
+        const query = headerInput.value.trim().toLowerCase();
+        let list = PRODUCTS;
+        // من غير بحث أو تصنيف بنعرض أحدث المنتجات بس
+        if (!showAll && !query && activeCategory === 'all') list = list.filter((p) => p.latest);
+        list = list.filter((p) =>
+            (activeCategory === 'all' || p.category === activeCategory) && matchesQuery(p, query));
+        grid.replaceChildren(...list.map(makeCard));
+        noResultsMsg.style.display = list.length ? 'none' : 'block';
     }
 
-    function filterProducts() {
-        const query = getSearchQuery();
-        let visibleCount = 0;
+    buttons.forEach((btn) => btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.dataset.category;
+        render();
+    }));
 
-        productCards.forEach((card) => {
-            const cardCategory = (card.dataset.category || '').toLowerCase();
-            const cardText = card.textContent.toLowerCase();
+    heroInput.addEventListener('input', () => { headerInput.value = heroInput.value; render(); });
+    headerInput.addEventListener('input', () => { heroInput.value = headerInput.value; render(); });
 
-            const matchesCategory = activeCategory === 'all' || cardCategory === activeCategory;
-            const matchesSearch = query === '' || cardText.includes(query);
-
-            if (matchesCategory && matchesSearch) {
-                card.style.display = 'flex';
-                visibleCount++;
-            } else {
-                card.style.display = 'none';
-            }
-        });
-
-        if (noResultsMsg) {
-            noResultsMsg.style.display = visibleCount === 0 ? 'block' : 'none';
-        }
-    }
-
-    categoryButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            categoryButtons.forEach((b) => b.classList.remove('active'));
-            btn.classList.add('active');
-            activeCategory = (btn.dataset.category || 'all').toLowerCase();
-            filterProducts();
-        });
-    });
-
-    if (heroInput) {
-        heroInput.addEventListener('input', () => {
-            if (headerInput) headerInput.value = heroInput.value;
-            filterProducts();
-        });
-    }
-
-    if (headerInput) {
-        headerInput.addEventListener('input', () => {
-            if (heroInput) heroInput.value = headerInput.value;
-            filterProducts();
-        });
-    }
-
-    [
-        { form: heroForm, input: heroInput },
-        { form: headerForm, input: headerInput }
-    ].forEach(({ form, input }) => {
-        if (form && input) {
-            form.addEventListener('submit', (e) => {
-                if (input.value.trim() === '') {
-                    e.preventDefault();
-                    input.focus();
-                    input.placeholder = 'Type something to search...';
-                }
-            });
-        }
-    });
+    render();
 });
