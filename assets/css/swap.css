@@ -59,3 +59,7 @@
     color: var(--text-muted);
     padding: 28px;
 }
+
+#swapGrid{
+    margin-bottom:6%;
+}
