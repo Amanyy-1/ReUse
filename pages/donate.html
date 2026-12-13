@@ -45,24 +45,24 @@
         </div>
     </header>
 
-<main>
+    <main>
         <section class="banner">
 
-        <h2>Donate items to people in need</h2>
+            <h2>Donate items to people in need</h2>
 
-        <p>
-            Give usable furniture, books, clothes, or electronics
-            away free of charge in your city.
-        </p>
+            <p>
+                Give usable furniture, books, clothes, or electronics
+                away free of charge in your city.
+            </p>
 
-        <a href="add_product.php" class="donate-btn">
-            + Donate an Item
-        </a>
+            <a href="../pages/add-product.html" class="donate-btn">
+                + Donate an Item
+            </a>
 
-    </section>
+        </section>
 
 
-    <div class="categories">
+        <!-- <div class="categories">
 
         <button class="selected">All Free Items</button>
         <button>Furniture</button>
@@ -72,78 +72,86 @@
         <button>Electronics</button>
         <button>Home</button>
 
-    </div>
+    </div> -->
 
-
-    <section class="products">
-
-        <div class="card">
-            <span class="badge">Donate</span>
-            <img src="../assets/uploads/Images/bike.jpg" alt="bike">
-            <h3>Kids bike, 16 inch</h3>
-            <p>Like new • Cairo</p>
-            <h4>Free</h4>
+        <div class="categories">
+            <button class="selected" data-category="all">All Free Items</button>
+            <button data-category="furniture">Furniture</button>
+            <button data-category="kids">Kids</button>
+            <button data-category="Clothing">Clothing</button>
+            <button data-category="Books">Books</button>
+            <button data-category="electronics">Electronics</button>
+            <button data-category="home">Home</button>
         </div>
 
-        <div class="card">
-            <span class="badge">Donate</span>
-           <img src="../assets/uploads/Images/books.jpg" alt="books">
-            <h3>Engineering Textbooks</h3>
-            <p>Good • Alexandria</p>
-            <h4>Free</h4>
-        </div>
 
-        <div class="card">
-            <span class="badge">Donate</span>
-            <img src="../assets/uploads/Images/bookshelf.jpg" alt="bookshelf">
-            <h3>Wooden Bookshelf</h3>
-            <p>Good • Giza</p>
-            <h4>Free</h4>
-        </div>
+        <section class="products">
+            <div class="card" data-category="kids">
+                <span class="badge">Donate</span>
+                <img src="../assets/uploads/Images/bike.jpg" alt="bike">
+                <h3>Kids bike, 16 inch</h3>
+                <p>Like new • Cairo</p>
+                <h4>Free</h4>
+            </div>
 
-        <div class="card">
-            <span class="badge">Donate</span>
-            <img src="../assets/uploads/Images/jacket.jpg" alt="jacket">
+            <div class="card" data-category="Books">
+                <span class="badge">Donate</span>
+                <img src="../assets/uploads/Images/books.jpg" alt="books">
+                <h3>Engineering Textbooks</h3>
+                <p>Good • Alexandria</p>
+                <h4>Free</h4>
+            </div>
 
-            <h3>Winter Jackets Set</h3>
-            <p>Like new • Cairo</p>
-            <h4>Free</h4>
-        </div>
+            <div class="card" data-category="furniture">
+                <span class="badge">Donate</span>
+                <img src="../assets/uploads/Images/bookshelf.jpg" alt="bookshelf">
+                <h3>Wooden Bookshelf</h3>
+                <p>Good • Giza</p>
+                <h4>Free</h4>
+            </div>
 
-        <div class="card">
-            <span class="badge">Donate</span>
-           <img src="../assets/uploads/Images/lamp.jpg" alt="lamp">
-            <h3>Desk Study Lamp</h3>
-            <p>Good • Cairo</p>
-            <h4>Free</h4>
-        </div>
+            <div class="card" data-category="Clothing">
+                <span class="badge">Donate</span>
+                <img src="../assets/uploads/Images/jacket.jpg" alt="jacket">
 
-        <div class="card">
-            <span class="badge">Donate</span>
-            <img src="../assets/uploads/Images/stoller.jpg" alt="stoller">
-            <h3>Baby Stroller</h3>
-            <p>Like new • Giza</p>
-            <h4>Free</h4>
-        </div>
+                <h3>Winter Jackets Set</h3>
+                <p>Like new • Cairo</p>
+                <h4>Free</h4>
+            </div>
 
-        <div class="card">
-            <span class="badge">Donate</span>
-           <img src="../assets/uploads/Images/kitchen.jpg" alt="kitchen">
-            <h3>Kitchen Dishware Set</h3>
-            <p>Good • Alexandria</p>
-            <h4>Free</h4>
-        </div>
+            <div class="card" data-category="home">
+                <span class="badge">Donate</span>
+                <img src="../assets/uploads/Images/lamp.jpg" alt="lamp">
+                <h3>Desk Study Lamp</h3>
+                <p>Good • Cairo</p>
+                <h4>Free</h4>
+            </div>
 
-        <div class="card">
-            <span class="badge">Donate</span>
-           <img src="../assets/uploads/Images/story-books.jpg" alt="story-books">
-            <h3>Children Story Books</h3>
-            <p>Like new • Cairo</p>
-            <h4>Free</h4>
-        </div>
+            <div class="card" data-category="kids">
+                <span class="badge">Donate</span>
+                <img src="../assets/uploads/Images/stoller.jpg" alt="stoller">
+                <h3>Baby Stroller</h3>
+                <p>Like new • Giza</p>
+                <h4>Free</h4>
+            </div>
 
-    </section>
-</main>
+            <div class="card" data-category="home">
+                <span class="badge">Donate</span>
+                <img src="../assets/uploads/Images/kitchen.jpg" alt="kitchen">
+                <h3>Kitchen Dishware Set</h3>
+                <p>Good • Alexandria</p>
+                <h4>Free</h4>
+            </div>
+
+            <div class="card" data-category="Books">
+                <span class="badge">Donate</span>
+                <img src="../assets/uploads/Images/story-books.jpg" alt="story-books">
+                <h3>Children Story Books</h3>
+                <p>Like new • Cairo</p>
+                <h4>Free</h4>
+            </div>
+        </section>
+    </main>
 
     <!-- <footer>
 
@@ -172,6 +180,10 @@
             </div>
         </div>
     </footer>
+    <script src="../assets/js/donate.js"></script>
+    <script src="../assets/js/cards.js"></script>
+    <script src="../assets/js/product-details.js"></script>
 
 </body>
+
 </html>

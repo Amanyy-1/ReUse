@@ -165,7 +165,7 @@ img {
 
  main {
     padding: 30px ;
-    margin-bottom: 60px; /* Add margin to prevent content from being hidden behind the footer */
+    margin-bottom: 60px; 
  }
 /* footer {
     background: #101a30;
@@ -184,3 +184,15 @@ footer a {
     text-decoration:none;
     margin: 0 5px;
 } */
+
+
+.card {
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+    border-color: #e0ad17;
+}

@@ -1,6 +1,6 @@
 <?php
 session_start();
-require './config/db.php';
+// require $pdo . '/config/db.php';
 
 $errors = [];
 $name = '';
@@ -14,21 +14,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = $_POST['password'] ?? '';
     $confirm = $_POST['confirm_password'] ?? '';
 
-    // التحقق من البيانات
     if ($name === '') {
         $errors[] = 'Name is required';
     }
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors[] = 'Invalid email address';
     }
-    if (strlen($password) < 6) {
-        $errors[] = 'Password must be at least 6 characters';
+    if ($phone === '') {
+        $errors[] = 'Phone is required';
+    }
+    if (strlen($password) < 8) {
+        $errors[] = 'Password must be at least 8 characters';
     }
     if ($password !== $confirm) {
         $errors[] = 'Passwords do not match';
     }
 
-    // التأكد إن الإيميل مش مسجّل قبل كده
     if (empty($errors)) {
         $stmt = $pdo->prepare('SELECT id FROM users WHERE email = ?');
         $stmt->execute([$email]);
@@ -37,7 +38,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // الحفظ في الداتابيز
     if (empty($errors)) {
         $hash = password_hash($password, PASSWORD_DEFAULT);
         $stmt = $pdo->prepare(
@@ -49,35 +49,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 }
-?>
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
 
-<head>
-    <meta charset="UTF-8">
-    <title>Sign Up</title>
-</head>
-
-<body>
-    <h1>Create a New Account</h1>
-
-    <?php foreach ($errors as $error): ?>
-        <p style="color:red;"><?= htmlspecialchars($error) ?></p>
-    <?php endforeach; ?>
-
-    <form method="POST">
-        <input type="text" name="name" placeholder="Name"
-            value="<?= htmlspecialchars($name) ?>"><br>
-        <input type="email" name="email" placeholder="Email"
-            value="<?= htmlspecialchars($email) ?>"><br>
-        <input type="text" name="phone" placeholder="Phone number"
-            value="<?= htmlspecialchars($phone) ?>"><br>
-        <input type="password" name="password" placeholder="Password"><br>
-        <input type="password" name="confirm_password" placeholder="Confirm password"><br>
-        <button type="submit">Sign Up</button>
-    </form>
-
-    <p>Already have an account? <a href="login.php">Log in</a></p>
-</body>
-
-</html>
+// عرض الصفحة
+// require $pdo.'../pages/signup.php';
