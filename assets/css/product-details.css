@@ -1,4 +1,4 @@
-/* * {
+/* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -10,8 +10,7 @@ body {
     color: #1f2937;
     min-height: 100vh;
 }
-  */
-/* .page-container {
+.page-container {
     width: 100%;
     min-height: 100vh;
     max-width: 1200px;
@@ -79,7 +78,7 @@ body {
 .main-image img {
     width: 100%;
     height: 400px;
-    object-fit: cover;
+    object-fit: fill;
 }
  
 /* .thumbnails {

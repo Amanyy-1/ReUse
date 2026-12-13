@@ -164,9 +164,10 @@ img {
 
 
  main {
-    padding: 30px ;
-    margin-bottom: 60px; 
+    padding: 0 12%;
+    margin-bottom:5%;
  }
+
 /* footer {
     background: #101a30;
     color: white;
